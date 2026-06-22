@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaik Muzeef — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #13151A;
+    --bg-raised: #1A1D24;
+    --bg-card: #1E2128;
+    --line: #2A2E37;
+    --text: #F3F1EC;
+    --text-dim: #9A9DA6;
+    --text-faint: #5C5F68;
+    --accent: #FFB648;
+    --accent-dim: #8A6A2E;
+    --green: #6FCF97;
+    --blue: #6FA8DC;
+    --pink: #E08FB8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--accent); color:#13151A;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:6px;}
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(19,21,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    max-width:980px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;
+    font-size:15px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{color:var(--accent);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links .num{color:var(--text-faint); margin-right:6px;}
+
+  .hero{
+    padding:90px 0 70px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:0.06em;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(111,207,151,0.18);
+    display:inline-block;
+  }
+
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    background:var(--bg-card);
+    border-bottom:1px solid var(--line);
+  }
+  .term-bar .tdot{width:11px; height:11px; border-radius:50%;}
+  .tdot.r{background:#FF6159;}
+  .tdot.y{background:#FFBD2E;}
+  .tdot.g{background:#28C840;}
+  .term-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--text-faint);
+    margin-left:8px;
+  }
+  .term-body{
+    padding:28px 26px 32px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:15px;
+  }
+  .term-line{margin-bottom:6px; color:var(--text-dim);}
+  .term-line .prompt{color:var(--green); margin-right:8px;}
+  .term-out{margin:14px 0 18px;}
+  .name-line{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,6vw,56px);
+    font-weight:700;
+    line-height:1.05;
+    color:var(--text);
+    margin:6px 0 4px;
+  }
+  .role-line{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(16px,2.4vw,20px);
+    color:var(--text-dim);
+    font-weight:500;
+    margin-bottom:18px;
+  }
+  .role-line .accent{color:var(--accent);}
+  .cursor{
+    display:inline-block;
+    width:9px; height:1.1em;
+    background:var(--accent);
+    vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;
+    margin-left:2px;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    transition:all .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#13151A;
+    border-color:var(--accent);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:#ffc56a;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .file-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--text-faint);
+    border:1px solid var(--line);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:5px;
+    margin-bottom:18px;
+    background:var(--bg-raised);
+  }
+  .file-tag .ext{color:var(--accent);}
+  .sec-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(26px,4vw,36px);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about-text p{
+    color:var(--text-dim);
+    font-size:16px;
+    margin-bottom:16px;
+    max-width:540px;
+  }
+  .about-text strong{color:var(--text); font-weight:600;}
+
+  .meta-card{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+  }
+  .meta-row{
+    display:flex;
+    justify-content:space-between;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+    gap:14px;
+  }
+  .meta-row:last-child{border-bottom:none;}
+  .meta-label{color:var(--text-faint); font-family:'JetBrains Mono',monospace; font-size:12.5px; white-space:nowrap;}
+  .meta-value{color:var(--text); font-weight:500; text-align:right;}
+  .meta-value a{color:var(--accent);}
+  .meta-value a:hover{text-decoration:underline;}
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;
+  }
+  .skill-chip{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:18px 16px;
+    transition:border-color .2s, transform .2s;
+  }
+  .skill-chip:hover{
+    border-color:var(--accent-dim);
+    transform:translateY(-3px);
+  }
+  .skill-chip .sk-key{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--text-faint);
+    display:block;
+    margin-bottom:6px;
+  }
+  .skill-chip .sk-val{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+  }
+  .skill-dot{
+    display:inline-block;
+    width:6px;height:6px;
+    border-radius:50%;
+    margin-right:8px;
+    flex-shrink:0;
+  }
+
+  .tl{position:relative; padding-left:28px;}
+  .tl::before{
+    content:'';
+    position:absolute;
+    left:5px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{position:relative; margin-bottom:30px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-28px; top:5px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--accent);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--accent);
+    margin-bottom:5px;
+  }
+  .tl-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:18px;
+    margin-bottom:4px;
+  }
+  .tl-sub{color:var(--text-dim); font-size:14.5px; margin-bottom:4px;}
+
+  .contact-box{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:48px;
+    text-align:center;
+  }
+  .contact-box .sec-title{margin-bottom:10px;}
+  .contact-box p{color:var(--text-dim); margin-bottom:28px; max-width:480px; margin-left:auto; margin-right:auto;}
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  footer{
+    padding:28px 0 40px;
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--text-faint);
+  }
+  footer .dot{color:var(--accent);}
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr; gap:32px;}
+    .nav-links{gap:16px;}
+    .nav-links .num{display:none;}
+    .contact-box{padding:32px 22px;}
+    .term-body{padding:22px 18px 26px; font-size:13.5px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">&lt;<span class="dot">SM</span>/&gt;</div>
+    <div class="nav-links">
+      <a href="#about"><span class="num">01.</span>about</a>
+      <a href="#skills"><span class="num">02.</span>skills</a>
+      <a href="#education"><span class="num">03.</span>education</a>
+      <a href="#contact"><span class="num">04.</span>contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">AVAILABLE FOR OPPORTUNITIES</div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="tdot r"></span>
+        <span class="tdot y"></span>
+        <span class="tdot g"></span>
+        <span class="term-title">whoami.sh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span>whoami</div>
+        <div class="term-out">
+          <div class="name-line">Shaik Muzeef</div>
+          <div class="role-line">Web Developer <span class="accent">&amp; BCA Data Science Student</span><span class="cursor"></span></div>
+        </div>
+        <div class="term-line"><span class="prompt">$</span>cat focus.txt</div>
+        <div class="term-line" style="color:var(--text); margin-top:4px; margin-bottom:18px;">
+          Building responsive, user-friendly websites with HTML, CSS &amp; JavaScript — and currently leveling up in data science alongside it.
+        </div>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">→ get in touch</a>
+          <a href="https://www.linkedin.com/in/muzeef-shaik-30b018418?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn btn-ghost">view linkedin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="file-tag">about<span class="ext">.md</span></div>
+    <h2 class="sec-title">About me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Muzeef</strong>, a web developer with a strong interest in creating responsive and user-friendly websites. I've built small web projects using HTML, CSS, JavaScript, and modern front-end practices — and I genuinely enjoy the process of turning an idea into something people can actually use.</p>
+        <p>I'm drawn to learning new technologies and solving problems, and through personal projects I keep sharpening my skills in front-end development, website design, and user experience.</p>
+        <p>Right now, I'm looking for opportunities to gain practical experience, collaborate with other developers, and contribute to meaningful projects — while continuing to grow as a professional in web development.</p>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row">
+          <span class="meta-label">NAME</span>
+          <span class="meta-value">Shaik Muzeef</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">LOCATION</span>
+          <span class="meta-value">Nellore, Andhra Pradesh</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">EMAIL</span>
+          <span class="meta-value"><a href="mailto:muzeef10@gmail.com">muzeef10@gmail.com</a></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">LINKEDIN</span>
+          <span class="meta-value"><a href="https://www.linkedin.com/in/muzeef-shaik-30b018418?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">view profile →</a></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">STATUS</span>
+          <span class="meta-value" style="color:var(--green);">open to work</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="file-tag">skills<span class="ext">.json</span></div>
+    <h2 class="sec-title">What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-chip">
+        <span class="sk-key">markup</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#E08FB8"></span>HTML</span>
+      </div>
+      <div class="skill-chip">
+        <span class="sk-key">styling</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#6FA8DC"></span>CSS</span>
+      </div>
+      <div class="skill-chip">
+        <span class="sk-key">scripting</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#FFB648"></span>JavaScript</span>
+      </div>
+      <div class="skill-chip">
+        <span class="sk-key">layout</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#6FCF97"></span>Responsive Design</span>
+      </div>
+      <div class="skill-chip">
+        <span class="sk-key">discipline</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#E08FB8"></span>Front-End Dev</span>
+      </div>
+      <div class="skill-chip">
+        <span class="sk-key">mindset</span>
+        <span class="sk-val"><span class="skill-dot" style="background:#6FA8DC"></span>Problem Solving</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="wrap">
+    <div class="file-tag">education<span class="ext">.log</span></div>
+    <h2 class="sec-title">Education &amp; certifications</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2024 — Present</div>
+        <div class="tl-title">BCA, Data Science</div>
+        <div class="tl-sub">Krishna Chaitanya Degree &amp; PG College, Nellore</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Issued March 2026</div>
+        <div class="tl-title">Certified Web Development</div>
+        <div class="tl-sub">Valuex Innovations — completed an internship program in web development</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Issued June 2026</div>
+        <div class="tl-title">Certification in Data Science &amp; Analytics</div>
+        <div class="tl-sub">HP LIFE</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact-box">
+      <div class="file-tag">contact<span class="ext">.sh</span></div>
+      <h2 class="sec-title">Let's build something</h2>
+      <p>I'm open to internships, junior roles, and collaborative projects. Reach out — I'd love to hear about what you're working on.</p>
+      <div class="contact-links">
+        <a href="mailto:muzeef10@gmail.com" class="btn btn-primary">✉ muzeef10@gmail.com</a>
+        <a href="https://www.linkedin.com/in/muzeef-shaik-30b018418?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  built by Shaik Muzeef <span class="dot">•</span> 2026
+</footer>
+
+</body>
+</html>
